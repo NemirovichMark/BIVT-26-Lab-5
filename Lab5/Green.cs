@@ -406,6 +406,7 @@ namespace Lab5
                 for (int i = 0; i < rows; i++)
                 {
                     if (matrix[i, j] > 0) posCnt++;
+                    
                     else if (matrix[i, j] < 0) negCnt++;
                 }
 
