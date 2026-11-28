@@ -49,6 +49,7 @@ namespace Lab5
             {
                 counter = 0;
                 maxVal = matrix[i, 0];
+                
 
                 for (int j = 0; j < c; j++)
                 {
@@ -80,6 +81,7 @@ namespace Lab5
                     for (int j = 0; j < maxPos; j++)
                     {
                         if (matrix[i, j] < 0)
+                            
                         {
                             matrix[i, j] = (int)Math.Floor((double)matrix[i, j] / maxVal);
                         }
@@ -155,6 +157,7 @@ namespace Lab5
 
         public void Task4(int[,] matrix)
         {
+            
             int rows = matrix.GetLength(0), cols = matrix.GetLength(1);
             int maxVal = matrix[0, 0], rowIdx = 0, colIdx = 0;
             int temp = 0;
@@ -192,6 +195,8 @@ namespace Lab5
                         {
                             buffer[temp] = matrix[i, j];
                             temp++;
+
+                            
                         }
                     }
                 }
@@ -226,7 +231,9 @@ namespace Lab5
                     if (matrix[i, j] > 0) s += matrix[i, j];
                 }
                 if (s > maxS) maxS = s;
-            }
+
+
+                
 
             for (int i = 0; i < n; i++)
             {
@@ -260,6 +267,7 @@ namespace Lab5
 
             return res;
         }
+            
 
         public void Task6(int[,] matrix)
         {
@@ -291,6 +299,7 @@ namespace Lab5
                         if (matrix[i, j] < 0) cnt++;
                     }
                     if (cnt == minNeg) { idxMin = i; break; }
+                    
                     if (cnt == maxNeg) { idxMax = i; break; }
                 }
 
