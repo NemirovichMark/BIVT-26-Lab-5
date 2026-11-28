@@ -1,3 +1,4 @@
+
 using System;
 
 
@@ -183,7 +184,7 @@ namespace Lab5
 
         public void Task6(int[,] matrix, int[] array)
         {
-            if (matrix == null || array == null || matrix.GetLength(0) == 0 || array.Length < matrix.GetLength(1))
+            if (matrix == null || array == null || matrix.GetLength(0) == 0 || array.Length < matrix.GetLength(0))
             {
                 return;
             }
@@ -202,9 +203,9 @@ namespace Lab5
                     }
                 }
 
-                if (array[j] > matrix[maxRow, j])
+                if (array[maxRow] > matrix[maxRow, j])
                 {
-                    matrix[maxRow, j] = array[j];
+                    matrix[maxRow, j] = array[maxRow];
                 }
             }
         }
