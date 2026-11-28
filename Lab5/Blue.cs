@@ -43,9 +43,12 @@ namespace Lab5
         }
         public int[,] Task2(int[,] matrix)
         {
+            int[,] answer = null;
+
             if (matrix == null || matrix.GetLength(0) == 0 || matrix.GetLength(1) == 0)
             {
-                return new int[0,0];
+                answer = new int[0, 0];
+                return answer;
             }
 
             int maxelmrow = 0;
@@ -63,7 +66,7 @@ namespace Lab5
                 }
             }
 
-            int[,] answer = new int[matrix.GetLength(0) - 1, matrix.GetLength(1) - 1];
+            answer = new int[matrix.GetLength(0) - 1, matrix.GetLength(1) - 1];
             int row1 = 0;
 
             for (int i = 0; i < matrix.GetLength(0); i++)
