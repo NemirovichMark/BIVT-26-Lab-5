@@ -10,15 +10,15 @@ namespace Lab5
             double[] answer = null;
 
             // code here
-            int r = matrix.GetLength(0);
-            int c = matrix.GetLength(1);
+            int rows = matrix.GetLength(0);
+            int cols = matrix.GetLength(1);
             answer = new double[rows];
 
-            for (int i = 0; i < r; i++)
+            for (int i = 0; i < rows; i++)
             {
                 double sum = 0;
                 int count = 0;
-                for (int j = 0; j < c; j++)
+                for (int j = 0; j < cols; j++)
                 {
                     if (matrix[i, j] > 0)
                     {
@@ -37,35 +37,35 @@ namespace Lab5
             int[,] answer = null;
 
             // code here
-            int r = matrix.GetLength(0);
-            int c = matrix.GetLength(1);
+            int rows = matrix.GetLength(0);
+            int cols = matrix.GetLength(1);
 
             int maxVal = matrix[0, 0];
-            int maxR = 0;
-            int maxC = 0;
+            int maxRow = 0;
+            int maxCol = 0;
 
-            for (int i = 0; i < r; i++)
+            for (int i = 0; i < rows; i++)
             {
-                for (int j = 0; j < c; j++)
+                for (int j = 0; j < cols; j++)
                 {
                     if (matrix[i, j] > maxVal)
                     {
                         maxVal = matrix[i, j];
-                        maxR = i;
-                        maxC = j;
+                        maxRow = i;
+                        maxCol = j;
                     }
                 }
             }
 
-            answer = new int[r - 1, c - 1];
+            answer = new int[rows - 1, cols - 1];
             int newI = 0;
-            for (int i = 0; i < r; i++)
+            for (int i = 0; i < rows; i++)
             {
-                if (i == maxR) continue;
+                if (i == maxRow) continue;
                 int newJ = 0;
-                for (int j = 0; j < c; j++)
+                for (int j = 0; j < cols; j++)
                 {
-                    if (j == maxC) continue;
+                    if (j == maxCol) continue;
                     answer[newI, newJ] = matrix[i, j];
                     newJ++;
                 }
@@ -79,27 +79,27 @@ namespace Lab5
         {
 
             // code here
-            int r = matrix.GetLength(0);
-            int c = matrix.GetLength(1);
+            int rows = matrix.GetLength(0);
+            int cols = matrix.GetLength(1);
 
-            for (int i = 0; i < r; i++)
+            for (int i = 0; i < rows; i++)
             {
-                int maxV = matrix[i, 0];
-                int maxC = 0;
-                for (int j = 1; j < c; j++)
+                int maxVal = matrix[i, 0];
+                int maxCol = 0;
+                for (int j = 1; j < cols; j++)
                 {
-                    if (matrix[i, j] > maxV)
+                    if (matrix[i, j] > maxVal)
                     {
-                        maxV = matrix[i, j];
-                        maxC = j;
+                        maxVal = matrix[i, j];
+                        maxCol = j;
                     }
                 }
 
-                for (int j = maxC; j < c - 1; j++)
+                for (int j = maxCol; j < cols - 1; j++)
                 {
                     matrix[i, j] = matrix[i, j + 1];
                 }
-                matrix[i, c - 1] = maxV;
+                matrix[i, cols - 1] = maxVal;
             }
             // end
 
@@ -109,14 +109,14 @@ namespace Lab5
             int[,] answer = null;
 
             // code here
-            int r = matrix.GetLength(0);
-            int c = matrix.GetLength(1);
-            answer = new int[r, c + 1];
+            int rows = matrix.GetLength(0);
+            int cols = matrix.GetLength(1);
+            answer = new int[rows, cols + 1];
 
-            for (int i = 0; i < r; i++)
+            for (int i = 0; i < rows; i++)
             {
                 int maxVal = matrix[i, 0];
-                for (int j = 1; j < c; j++)
+                for (int j = 1; j < cols; j++)
                 {
                     if (matrix[i, j] > maxVal)
                     {
@@ -124,12 +124,12 @@ namespace Lab5
                     }
                 }
 
-                for (int j = 0; j < c - 1; j++)
+                for (int j = 0; j < cols - 1; j++)
                 {
                     answer[i, j] = matrix[i, j];
                 }
-                answer[i, c - 1] = maxVal;
-                answer[i, c] = matrix[i, cols - 1];
+                answer[i, cols - 1] = maxVal;
+                answer[i, cols] = matrix[i, cols - 1];
             }
             // end
 
@@ -140,13 +140,13 @@ namespace Lab5
             int[] answer = null;
 
             // code here
-            int r = matrix.GetLength(0);
-            int c = matrix.GetLength(1);
+            int rows = matrix.GetLength(0);
+            int cols = matrix.GetLength(1);
 
             int count = 0;
-            for (int i = 0; i < r; i++)
+            for (int i = 0; i < rows; i++)
             {
-                for (int j = 0; j < c; j++)
+                for (int j = 0; j < cols; j++)
                 {
                     if ((i + j) % 2 != 0)
                     {
@@ -156,14 +156,14 @@ namespace Lab5
             }
 
             answer = new int[count];
-            int idtt = 0;
-            for (int i = 0; i < r; i++)
+            int idx = 0;
+            for (int i = 0; i < rows; i++)
             {
-                for (int j = 0; j < c; j++)
+                for (int j = 0; j < cols; j++)
                 {
                     if ((i + j) % 2 != 0)
                     {
-                        answer[idtt++] = matrix[i, j];
+                        answer[idx++] = matrix[i, j];
                     }
                 }
             }
@@ -175,14 +175,14 @@ namespace Lab5
         {
 
             // code here
-            int r = matrix.GetLength(0);
-            int c = matrix.GetLength(1);
+            int rows = matrix.GetLength(0);
+            int cols = matrix.GetLength(1);
 
-            if (r != c || k < 0 || k >= c) return;
+            if (rows != cols || k < 0 || k >= cols) return;
 
             int maxDiagVal = matrix[0, 0];
             int maxDiagRow = 0;
-            for (int i = 1; i < r; i++)
+            for (int i = 1; i < rows; i++)
             {
                 if (matrix[i, i] > maxDiagVal)
                 {
@@ -192,7 +192,7 @@ namespace Lab5
             }
 
             int negRow = -1;
-            for (int i = 0; i < r; i++)
+            for (int i = 0; i < rows; i++)
             {
                 if (matrix[i, k] < 0)
                 {
@@ -217,16 +217,16 @@ namespace Lab5
         {
 
             // code here
-            int r = matrix.GetLength(0);
-            int c = matrix.GetLength(1);
+            int rows = matrix.GetLength(0);
+            int cols = matrix.GetLength(1);
 
-            if (c < 2 || array == null || array.Length != c) return;
+            if (cols < 2 || array == null || array.Length != cols) return;
 
-            int targetCol = c - 2;
+            int targetCol = cols - 2;
             int maxVal = matrix[0, targetCol];
             int maxRow = 0;
 
-            for (int i = 1; i < r; i++)
+            for (int i = 1; i < rows; i++)
             {
                 if (matrix[i, targetCol] > maxVal)
                 {
@@ -235,7 +235,7 @@ namespace Lab5
                 }
             }
 
-            for (int j = 0; j < c; j++)
+            for (int j = 0; j < cols; j++)
             {
                 matrix[maxRow, j] = array[j];
             }
@@ -245,14 +245,14 @@ namespace Lab5
         public void Task8(int[,] matrix)
         {
             // code here
-            int r = matrix.GetLength(0);
-            int c = matrix.GetLength(1);
+            int rows = matrix.GetLength(0);
+            int cols = matrix.GetLength(1);
 
-            for (int j = 0; j < c; j++)
+            for (int j = 0; j < cols; j++)
             {
                 int maxVal = matrix[0, j];
                 int maxRow = 0;
-                for (int i = 1; i < r; i++)
+                for (int i = 1; i < rows; i++)
                 {
                     if (matrix[i, j] > maxVal)
                     {
@@ -261,10 +261,10 @@ namespace Lab5
                     }
                 }
 
-                if (maxRow < r / 2)
+                if (maxRow < rows / 2)
                 {
                     int sum = 0;
-                    for (int i = maxRow + 1; i < r; i++)
+                    for (int i = maxRow + 1; i < rows; i++)
                     {
                         sum += matrix[i, j];
                     }
@@ -278,13 +278,13 @@ namespace Lab5
         {
 
             // code here
-            int r = matrix.GetLength(0);
-            int c = matrix.GetLength(1);
+            int rows = matrix.GetLength(0);
+            int cols = matrix.GetLength(1);
 
-            for (int i = 0; i < r - 1; i += 2)
+            for (int i = 0; i < rows - 1; i += 2)
             {
                 int maxCol1 = 0;
-                for (int j = 1; j < c; j++)
+                for (int j = 1; j < cols; j++)
                 {
                     if (matrix[i, j] > matrix[i, maxCol1])
                     {
@@ -293,7 +293,7 @@ namespace Lab5
                 }
 
                 int maxCol2 = 0;
-                for (int j = 1; j < c; j++)
+                for (int j = 1; j < cols; j++)
                 {
                     if (matrix[i + 1, j] > matrix[i + 1, maxCol2])
                     {
@@ -312,14 +312,14 @@ namespace Lab5
         {
 
             // code here
-            int r = matrix.GetLength(0);
-            int c = matrix.GetLength(1);
+            int rows = matrix.GetLength(0);
+            int cols = matrix.GetLength(1);
 
-            if (r != c) return;
+            if (rows != cols) return;
 
             int maxDiagVal = matrix[0, 0];
             int maxDiagRow = 0;
-            for (int i = 1; i < r; i++)
+            for (int i = 1; i < rows; i++)
             {
                 if (matrix[i, i] > maxDiagVal)
                 {
@@ -330,7 +330,7 @@ namespace Lab5
 
             for (int i = 0; i < maxDiagRow; i++)
             {
-                for (int j = i + 1; j < c; j++)
+                for (int j = i + 1; j < cols; j++)
                 {
                     matrix[i, j] = 0;
                 }
@@ -342,17 +342,17 @@ namespace Lab5
         {
 
             // code here
-            int r = matrix.GetLength(0);
-            int c = matrix.GetLength(1);
+            int rows = matrix.GetLength(0);
+            int cols = matrix.GetLength(1);
 
-            int[] posCounts = new int[r];
-            int[] rowOrder = new int[r];
+            int[] posCounts = new int[rows];
+            int[] rowOrder = new int[rows];
 
-            for (int i = 0; i < r; i++)
+            for (int i = 0; i < rows; i++)
             {
                 rowOrder[i] = i;
                 int count = 0;
-                for (int j = 0; j < c; j++)
+                for (int j = 0; j < cols; j++)
                 {
                     if (matrix[i, j] > 0) count++;
                 }
@@ -360,7 +360,7 @@ namespace Lab5
             }
 
             // Устойчивая сортировка (вставками) по убыванию
-            for (int i = 1; i < r; i++)
+            for (int i = 1; i < rows; i++)
             {
                 int keyCount = posCounts[i];
                 int keyRow = rowOrder[i];
@@ -376,19 +376,19 @@ namespace Lab5
                 rowOrder[j + 1] = keyRow;
             }
 
-            int[,] temp = new int[r, c];
-            for (int i = 0; i < r; i++)
+            int[,] temp = new int[rows, cols];
+            for (int i = 0; i < rows; i++)
             {
                 int srcRow = rowOrder[i];
-                for (int j = 0; j < c; j++)
+                for (int j = 0; j < cols; j++)
                 {
                     temp[i, j] = matrix[srcRow, j];
                 }
             }
 
-            for (int i = 0; i < r; i++)
+            for (int i = 0; i < rows; i++)
             {
-                for (int j = 0; j < c; j++)
+                for (int j = 0; j < cols; j++)
                 {
                     matrix[i, j] = temp[i, j];
                 }
@@ -400,12 +400,12 @@ namespace Lab5
         {
             int[][] answer = null;
             // code here
-            int r = array.Length;
+            int rows = array.Length;
             double[] rowAverages = new double[rows];
             double totalSum = 0;
             int totalCount = 0;
 
-            for (int i = 0; i < r; i++)
+            for (int i = 0; i < rows; i++)
             {
                 if (array[i] != null && array[i].Length > 0)
                 {
@@ -427,7 +427,7 @@ namespace Lab5
             double globalAverage = totalCount > 0 ? totalSum / totalCount : 0;
 
             int keepCount = 0;
-            for (int i = 0; i < r; i++)
+            for (int i = 0; i < rows; i++)
             {
                 if (rowAverages[i] >= globalAverage)
                 {
@@ -437,7 +437,7 @@ namespace Lab5
 
             answer = new int[keepCount][];
             int idx = 0;
-            for (int i = 0; i < r; i++)
+            for (int i = 0; i < rows; i++)
             {
                 if (rowAverages[i] >= globalAverage )
                 {
