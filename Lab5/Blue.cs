@@ -240,7 +240,6 @@ namespace Lab5
             // code here
             int n = matrix.GetLength(0);
             int m = matrix.GetLength(1);
-            if (n != m) return;
 
             // пары строк: (1-я, 2-я), (3-я, 4-я), ... -> индексы (0,1), (2,3), ...
             for (int i = 0; i + 1 < n; i += 2)
