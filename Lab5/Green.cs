@@ -591,6 +591,7 @@ namespace Lab5
                 {
                     i = j;
                     j++;
+                    
                 }
                 else if (array[i].Length == array[i - 1].Length)
                 {
