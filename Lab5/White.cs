@@ -7,39 +7,33 @@
             double average = 0;
 
             // code here
-            long sum = 0;
-            int positiveCount = 0;
+            int count = 0;
 
             foreach (int value in matrix)
             {
                 if (value > 0)
                 {
-                    sum += value;
-                    positiveCount++;
+                    average += value;
+                    count++;
                 }
             }
 
-            if (positiveCount > 0)
+            if (count > 0)
             {
-                average = (double)sum / positiveCount;
+                average /= count;
             }
             // end
 
             return average;
         }
-
         public (int row, int col) Task2(int[,] matrix)
         {
-            int row = 0;
-            int col = 0;
+            int row = 0, col = 0;
 
             // code here
-            int rowCount = matrix.GetLength(0);
-            int columnCount = matrix.GetLength(1);
-
-            for (int i = 0; i < rowCount; i++)
+            for (int i = 0; i < matrix.GetLength(0); i++)
             {
-                for (int j = 0; j < columnCount; j++)
+                for (int j = 0; j < matrix.GetLength(1); j++)
                 {
                     if (matrix[i, j] < matrix[row, col])
                     {
@@ -52,87 +46,73 @@
 
             return (row, col);
         }
-
         public void Task3(int[,] matrix, int k)
         {
-            // code here
-            int rowCount = matrix.GetLength(0);
-            int columnCount = matrix.GetLength(1);
-            if (k < 0 || k >= columnCount)
-            {
-                return;
-            }
 
-            int maxRow = 0;
-            for (int row = 1; row < rowCount; row++)
+            // code here
+            if (k >= 0 && k < matrix.GetLength(1))
             {
-                if (matrix[row, k] > matrix[maxRow, k])
+                int row = 0;
+
+                for (int i = 1; i < matrix.GetLength(0); i++)
                 {
-                    maxRow = row;
+                    if (matrix[i, k] > matrix[row, k])
+                        row = i;
+                }
+
+                if (row != 0)
+                {
+                    for (int j = 0; j < matrix.GetLength(1); j++)
+                    {
+                        int temp = matrix[0, j];
+                        matrix[0, j] = matrix[row, j];
+                        matrix[row, j] = temp;
+                    }
                 }
             }
-
-            if (maxRow == 0)
-            {
-                return;
-            }
-
-            for (int col = 0; col < columnCount; col++)
-            {
-                int temp = matrix[0, col];
-                matrix[0, col] = matrix[maxRow, col];
-                matrix[maxRow, col] = temp;
-            }
             // end
-        }
 
+        }
         public int[,] Task4(int[,] matrix)
         {
             int[,] answer;
 
             // code here
-            int rowCount = matrix.GetLength(0);
-            int columnCount = matrix.GetLength(1);
-            int minRow = 0;
+            int row = 0;
 
-            for (int row = 1; row < rowCount; row++)
+            for (int i = 1; i < matrix.GetLength(0); i++)
             {
-                if (matrix[row, 0] < matrix[minRow, 0])
-                {
-                    minRow = row;
-                }
+                if (matrix[i, 0] < matrix[row, 0])
+                    row = i;
             }
 
-            answer = new int[rowCount - 1, columnCount];
-            int resultRow = 0;
+            answer = new int[matrix.GetLength(0) - 1, matrix.GetLength(1)];
+            int newRow = 0;
 
-            for (int row = 0; row < rowCount; row++)
+            for (int i = 0; i < matrix.GetLength(0); i++)
             {
-                if (row == minRow)
-                {
+                if (i == row)
                     continue;
+
+                for (int j = 0; j < matrix.GetLength(1); j++)
+                {
+                    answer[newRow, j] = matrix[i, j];
                 }
 
-                for (int col = 0; col < columnCount; col++)
-                {
-                    answer[resultRow, col] = matrix[row, col];
-                }
-                resultRow++;
+                newRow++;
             }
             // end
 
             return answer;
         }
-
         public int Task5(int[,] matrix)
         {
             int sum = 0;
 
             // code here
-            int size = matrix.GetLength(0);
-            if (size == matrix.GetLength(1))
+            if (matrix.GetLength(0) == matrix.GetLength(1))
             {
-                for (int i = 0; i < size; i++)
+                for (int i = 0; i < matrix.GetLength(0); i++)
                 {
                     sum += matrix[i, i];
                 }
@@ -141,47 +121,43 @@
 
             return sum;
         }
-
         public void Task6(int[,] matrix)
         {
+
             // code here
-            int rowCount = matrix.GetLength(0);
-            int columnCount = matrix.GetLength(1);
-
-            for (int row = 0; row < rowCount; row++)
+            for (int i = 0; i < matrix.GetLength(0); i++)
             {
-                // Перед отрицательным числом в первом столбце нет элементов для обмена.
-                if (matrix[row, 0] < 0)
+                int max = 0;
+                int negative = -1;
+
+                for (int j = 0; j < matrix.GetLength(1); j++)
                 {
-                    continue;
+                    if (matrix[i, j] < 0)
+                    {
+                        negative = j;
+                        break;
+                    }
+
+                    if (matrix[i, j] > matrix[i, max])
+                        max = j;
                 }
 
-                int maxCol = 0;
-                int lastNegativeCol = -1;
-
-                for (int col = 1; col < columnCount; col++)
+                if (negative > 0)
                 {
-                    int value = matrix[row, col];
-                    if (value < 0)
+                    for (int j = negative + 1; j < matrix.GetLength(1); j++)
                     {
-                        lastNegativeCol = col;
+                        if (matrix[i, j] < 0)
+                            negative = j;
                     }
-                    else if (lastNegativeCol == -1 && value > matrix[row, maxCol])
-                    {
-                        maxCol = col;
-                    }
-                }
 
-                if (lastNegativeCol >= 0)
-                {
-                    int temp = matrix[row, maxCol];
-                    matrix[row, maxCol] = matrix[row, lastNegativeCol];
-                    matrix[row, lastNegativeCol] = temp;
+                    int temp = matrix[i, max];
+                    matrix[i, max] = matrix[i, negative];
+                    matrix[i, negative] = temp;
                 }
             }
             // end
-        }
 
+        }
         public int[] Task7(int[,] matrix)
         {
             int[] negatives;
@@ -191,183 +167,160 @@
             foreach (int value in matrix)
             {
                 if (value < 0)
-                {
                     count++;
-                }
             }
 
-            // При count == 0 получится пустой массив.
             negatives = new int[count];
             int index = 0;
-
             foreach (int value in matrix)
             {
                 if (value < 0)
-                {
-                    negatives[index] = value;
-                    index++;
-                }
+                    negatives[index++] = value;
             }
             // end
 
             return negatives;
         }
-
         public void Task8(int[,] matrix)
         {
+
             // code here
-            int rowCount = matrix.GetLength(0);
-            int columnCount = matrix.GetLength(1);
-            if (columnCount == 1)
+            for (int i = 0; i < matrix.GetLength(0); i++)
             {
-                return;
-            }
+                if (matrix.GetLength(1) == 1)
+                    continue;
 
-            for (int row = 0; row < rowCount; row++)
-            {
-                int maxCol = 0;
-                for (int col = 1; col < columnCount; col++)
+                int max = 0;
+
+                for (int j = 1; j < matrix.GetLength(1); j++)
                 {
-                    if (matrix[row, col] > matrix[row, maxCol])
-                    {
-                        maxCol = col;
-                    }
+                    if (matrix[i, j] > matrix[i, max])
+                        max = j;
                 }
 
-                int neighborCol;
-                if (maxCol == 0)
-                {
-                    neighborCol = 1;
-                }
-                else if (maxCol == columnCount - 1)
-                {
-                    neighborCol = maxCol - 1;
-                }
-                else if (matrix[row, maxCol - 1] <= matrix[row, maxCol + 1])
-                {
-                    neighborCol = maxCol - 1;
-                }
+                if (max == 0)
+                    matrix[i, 1] *= 2;
+                else if (max == matrix.GetLength(1) - 1)
+                    matrix[i, max - 1] *= 2;
+                else if (matrix[i, max - 1] <= matrix[i, max + 1])
+                    matrix[i, max - 1] *= 2;
                 else
-                {
-                    neighborCol = maxCol + 1;
-                }
-
-                matrix[row, neighborCol] *= 2;
+                    matrix[i, max + 1] *= 2;
             }
             // end
-        }
 
+        }
         public void Task9(int[,] matrix)
         {
-            // code here
-            int rowCount = matrix.GetLength(0);
-            int columnCount = matrix.GetLength(1);
 
-            for (int row = 0; row < rowCount; row++)
+            // code here
+            int columns = matrix.GetLength(1);
+
+            for (int i = 0; i < matrix.GetLength(0); i++)
             {
-                for (int col = 0; col < columnCount / 2; col++)
+                for (int j = 0; j < columns / 2; j++)
                 {
-                    int oppositeCol = columnCount - 1 - col;
-                    int temp = matrix[row, col];
-                    matrix[row, col] = matrix[row, oppositeCol];
-                    matrix[row, oppositeCol] = temp;
+                    int temp = matrix[i, j];
+                    matrix[i, j] = matrix[i, columns - 1 - j];
+                    matrix[i, columns - 1 - j] = temp;
                 }
             }
             // end
-        }
 
+        }
         public void Task10(int[,] matrix)
         {
-            // code here
-            int size = matrix.GetLength(0);
-            if (size != matrix.GetLength(1))
-            {
-                return;
-            }
 
-            for (int row = size / 2; row < size; row++)
+            // code here
+            int n = matrix.GetLength(0);
+
+            if (n == matrix.GetLength(1))
             {
-                for (int col = 0; col <= row; col++)
+                for (int i = n / 2; i < n; i++)
                 {
-                    matrix[row, col] = 1;
+                    for (int j = 0; j <= i; j++)
+                    {
+                        matrix[i, j] = 1;
+                    }
                 }
             }
             // end
-        }
 
+        }
         public int[,] Task11(int[,] matrix)
         {
             int[,] answer;
 
             // code here
-            int rowCount = matrix.GetLength(0);
-            int columnCount = matrix.GetLength(1);
-            int[] keptRows = new int[rowCount];
-            int keptCount = 0;
+            bool[] hasZero = new bool[matrix.GetLength(0)];
+            int count = 0;
 
-            for (int row = 0; row < rowCount; row++)
+            for (int i = 0; i < matrix.GetLength(0); i++)
             {
-                bool hasZero = false;
-                for (int col = 0; col < columnCount; col++)
+                for (int j = 0; j < matrix.GetLength(1); j++)
                 {
-                    if (matrix[row, col] == 0)
+                    if (matrix[i, j] == 0)
                     {
-                        hasZero = true;
+                        hasZero[i] = true;
                         break;
                     }
                 }
 
-                if (!hasZero)
-                {
-                    keptRows[keptCount] = row;
-                    keptCount++;
-                }
+                if (!hasZero[i])
+                    count++;
             }
 
-            answer = new int[keptCount, columnCount];
-            for (int resultRow = 0; resultRow < keptCount; resultRow++)
+            answer = new int[count, matrix.GetLength(1)];
+            int row = 0;
+
+            for (int i = 0; i < matrix.GetLength(0); i++)
             {
-                int sourceRow = keptRows[resultRow];
-                for (int col = 0; col < columnCount; col++)
+                if (hasZero[i])
+                    continue;
+
+                for (int j = 0; j < matrix.GetLength(1); j++)
                 {
-                    answer[resultRow, col] = matrix[sourceRow, col];
+                    answer[row, j] = matrix[i, j];
                 }
+
+                row++;
             }
             // end
 
             return answer;
         }
-
         public void Task12(int[][] array)
         {
+
             // code here
-            long[] rowSums = new long[array.Length];
-            for (int row = 0; row < array.Length; row++)
+            long[] sums = new long[array.Length];
+
+            for (int i = 0; i < array.Length; i++)
             {
-                foreach (int value in array[row])
+                for (int j = 0; j < array[i].Length; j++)
                 {
-                    rowSums[row] += value;
+                    sums[i] += array[i][j];
                 }
             }
 
-            for (int end = array.Length - 1; end > 0; end--)
+            for (int i = 0; i < array.Length - 1; i++)
             {
-                for (int row = 0; row < end; row++)
+                for (int j = 0; j < array.Length - 1 - i; j++)
                 {
-                    // Обмен местами только при строгом неравенстве сохраняет порядок равных сумм.
-                    if (rowSums[row] > rowSums[row + 1])
+                    if (sums[j] > sums[j + 1])
                     {
-                        long tempSum = rowSums[row];
-                        rowSums[row] = rowSums[row + 1];
-                        rowSums[row + 1] = tempSum;
+                        long tempSum = sums[j];
+                        sums[j] = sums[j + 1];
+                        sums[j + 1] = tempSum;
 
-                        int[] tempRow = array[row];
-                        array[row] = array[row + 1];
-                        array[row + 1] = tempRow;
+                        int[] temp = array[j];
+                        array[j] = array[j + 1];
+                        array[j + 1] = temp;
                     }
                 }
             }
             // end
+
         }
     }
 }
