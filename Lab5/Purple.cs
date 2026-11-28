@@ -5,7 +5,7 @@ namespace Lab5
 {
     public class Purple
     {
-        public static int[] Task1(int[,] matrix)
+        public int[] Task1(int[,] matrix)
         {
             if (matrix == null)
             {
