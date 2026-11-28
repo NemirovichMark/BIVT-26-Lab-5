@@ -7,20 +7,20 @@
             double average = 0;
 
             // code here
-            int count = 0;
+            int n = 0;
 
-            foreach (int value in matrix)
+            foreach (int x in matrix)
             {
-                if (value > 0)
+                if (x > 0)
                 {
-                    average += value;
-                    count++;
+                    average += x;
+                    n++;
                 }
             }
 
-            if (count > 0)
+            if (n > 0)
             {
-                average /= count;
+                average /= n;
             }
             // end
 
@@ -52,21 +52,21 @@
             // code here
             if (k >= 0 && k < matrix.GetLength(1))
             {
-                int row = 0;
+                int r = 0;
 
                 for (int i = 1; i < matrix.GetLength(0); i++)
                 {
-                    if (matrix[i, k] > matrix[row, k])
-                        row = i;
+                    if (matrix[i, k] > matrix[r, k])
+                        r = i;
                 }
 
-                if (row != 0)
+                if (r != 0)
                 {
                     for (int j = 0; j < matrix.GetLength(1); j++)
                     {
-                        int temp = matrix[0, j];
-                        matrix[0, j] = matrix[row, j];
-                        matrix[row, j] = temp;
+                        int t = matrix[0, j];
+                        matrix[0, j] = matrix[r, j];
+                        matrix[r, j] = t;
                     }
                 }
             }
@@ -78,28 +78,28 @@
             int[,] answer;
 
             // code here
-            int row = 0;
+            int r = 0;
 
             for (int i = 1; i < matrix.GetLength(0); i++)
             {
-                if (matrix[i, 0] < matrix[row, 0])
-                    row = i;
+                if (matrix[i, 0] < matrix[r, 0])
+                    r = i;
             }
 
             answer = new int[matrix.GetLength(0) - 1, matrix.GetLength(1)];
-            int newRow = 0;
+            int k = 0;
 
             for (int i = 0; i < matrix.GetLength(0); i++)
             {
-                if (i == row)
+                if (i == r)
                     continue;
 
                 for (int j = 0; j < matrix.GetLength(1); j++)
                 {
-                    answer[newRow, j] = matrix[i, j];
+                    answer[k, j] = matrix[i, j];
                 }
 
-                newRow++;
+                k++;
             }
             // end
 
@@ -128,13 +128,13 @@
             for (int i = 0; i < matrix.GetLength(0); i++)
             {
                 int max = 0;
-                int negative = -1;
+                int k = -1;
 
                 for (int j = 0; j < matrix.GetLength(1); j++)
                 {
                     if (matrix[i, j] < 0)
                     {
-                        negative = j;
+                        k = j;
                         break;
                     }
 
@@ -142,17 +142,17 @@
                         max = j;
                 }
 
-                if (negative > 0)
+                if (k > 0)
                 {
-                    for (int j = negative + 1; j < matrix.GetLength(1); j++)
+                    for (int j = k + 1; j < matrix.GetLength(1); j++)
                     {
                         if (matrix[i, j] < 0)
-                            negative = j;
+                            k = j;
                     }
 
-                    int temp = matrix[i, max];
-                    matrix[i, max] = matrix[i, negative];
-                    matrix[i, negative] = temp;
+                    int t = matrix[i, max];
+                    matrix[i, max] = matrix[i, k];
+                    matrix[i, k] = t;
                 }
             }
             // end
@@ -163,19 +163,19 @@
             int[] negatives;
 
             // code here
-            int count = 0;
-            foreach (int value in matrix)
+            int n = 0;
+            foreach (int x in matrix)
             {
-                if (value < 0)
-                    count++;
+                if (x < 0)
+                    n++;
             }
 
-            negatives = new int[count];
-            int index = 0;
-            foreach (int value in matrix)
+            negatives = new int[n];
+            int i = 0;
+            foreach (int x in matrix)
             {
-                if (value < 0)
-                    negatives[index++] = value;
+                if (x < 0)
+                    negatives[i++] = x;
             }
             // end
 
@@ -214,15 +214,15 @@
         {
 
             // code here
-            int columns = matrix.GetLength(1);
+            int n = matrix.GetLength(1);
 
             for (int i = 0; i < matrix.GetLength(0); i++)
             {
-                for (int j = 0; j < columns / 2; j++)
+                for (int j = 0; j < n / 2; j++)
                 {
-                    int temp = matrix[i, j];
-                    matrix[i, j] = matrix[i, columns - 1 - j];
-                    matrix[i, columns - 1 - j] = temp;
+                    int t = matrix[i, j];
+                    matrix[i, j] = matrix[i, n - 1 - j];
+                    matrix[i, n - 1 - j] = t;
                 }
             }
             // end
@@ -252,8 +252,8 @@
             int[,] answer;
 
             // code here
-            bool[] hasZero = new bool[matrix.GetLength(0)];
-            int count = 0;
+            bool[] zero = new bool[matrix.GetLength(0)];
+            int n = 0;
 
             for (int i = 0; i < matrix.GetLength(0); i++)
             {
@@ -261,29 +261,29 @@
                 {
                     if (matrix[i, j] == 0)
                     {
-                        hasZero[i] = true;
+                        zero[i] = true;
                         break;
                     }
                 }
 
-                if (!hasZero[i])
-                    count++;
+                if (!zero[i])
+                    n++;
             }
 
-            answer = new int[count, matrix.GetLength(1)];
-            int row = 0;
+            answer = new int[n, matrix.GetLength(1)];
+            int k = 0;
 
             for (int i = 0; i < matrix.GetLength(0); i++)
             {
-                if (hasZero[i])
+                if (zero[i])
                     continue;
 
                 for (int j = 0; j < matrix.GetLength(1); j++)
                 {
-                    answer[row, j] = matrix[i, j];
+                    answer[k, j] = matrix[i, j];
                 }
 
-                row++;
+                k++;
             }
             // end
 
@@ -309,13 +309,13 @@
                 {
                     if (sums[j] > sums[j + 1])
                     {
-                        long tempSum = sums[j];
+                        long s = sums[j];
                         sums[j] = sums[j + 1];
-                        sums[j + 1] = tempSum;
+                        sums[j + 1] = s;
 
-                        int[] temp = array[j];
+                        int[] t = array[j];
                         array[j] = array[j + 1];
-                        array[j + 1] = temp;
+                        array[j + 1] = t;
                     }
                 }
             }
