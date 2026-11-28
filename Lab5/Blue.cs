@@ -409,3 +409,4 @@ namespace Lab5
             return answer;
         }
     }
+}
