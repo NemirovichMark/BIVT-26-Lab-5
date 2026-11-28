@@ -10,7 +10,6 @@ namespace Lab5
             int[] res = null;
 
             int rows = matrix.GetLength(0);
-            
             int cols = matrix.GetLength(1);
             int idx = 0;
             int currentMin;
@@ -50,7 +49,6 @@ namespace Lab5
             {
                 counter = 0;
                 maxVal = matrix[i, 0];
-                
 
                 for (int j = 0; j < c; j++)
                 {
@@ -82,7 +80,6 @@ namespace Lab5
                     for (int j = 0; j < maxPos; j++)
                     {
                         if (matrix[i, j] < 0)
-                            
                         {
                             matrix[i, j] = (int)Math.Floor((double)matrix[i, j] / maxVal);
                         }
@@ -158,7 +155,6 @@ namespace Lab5
 
         public void Task4(int[,] matrix)
         {
-            
             int rows = matrix.GetLength(0), cols = matrix.GetLength(1);
             int maxVal = matrix[0, 0], rowIdx = 0, colIdx = 0;
             int temp = 0;
@@ -196,8 +192,6 @@ namespace Lab5
                         {
                             buffer[temp] = matrix[i, j];
                             temp++;
-
-                            
                         }
                     }
                 }
@@ -232,13 +226,10 @@ namespace Lab5
                     if (matrix[i, j] > 0) s += matrix[i, j];
                 }
                 if (s > maxS) maxS = s;
-
-
-                
+            }
 
             for (int i = 0; i < n; i++)
             {
-                
                 s = 0;
                 for (int j = 0; j < m; j++)
                 {
@@ -263,14 +254,12 @@ namespace Lab5
                     else if (i > maxRowIndex)
                     {
                         res[i - 1, j] = matrix[i, j];
-                        
                     }
                 }
             }
 
             return res;
         }
-            
 
         public void Task6(int[,] matrix)
         {
@@ -288,7 +277,6 @@ namespace Lab5
                 }
 
                 if (prevCnt == cnt) sameCount++;
-                
                 if (cnt < minNeg) minNeg = cnt;
                 if (cnt > maxNeg) maxNeg = cnt;
             }
@@ -303,7 +291,6 @@ namespace Lab5
                         if (matrix[i, j] < 0) cnt++;
                     }
                     if (cnt == minNeg) { idxMin = i; break; }
-                    
                     if (cnt == maxNeg) { idxMax = i; break; }
                 }
 
@@ -319,7 +306,6 @@ namespace Lab5
             }
 
             for (int i = 0; i < r; i++)
-                
             {
                 for (int j = 0; j < m; j++)
                 {
@@ -344,7 +330,6 @@ namespace Lab5
             if (n == array.Length)
             {
                 for (int i = 0; i < n; i++)
-                    
                 {
                     for (int j = 0; j < m; j++)
                     {
@@ -374,7 +359,6 @@ namespace Lab5
                         if (j <= colIdx)
                         {
                             res[i, j] = matrix[i, j];
-                            
                         }
                         if (j == colIdx)
                         {
@@ -406,7 +390,6 @@ namespace Lab5
                 for (int i = 0; i < rows; i++)
                 {
                     if (matrix[i, j] > 0) posCnt++;
-                    
                     else if (matrix[i, j] < 0) negCnt++;
                 }
 
@@ -591,7 +574,6 @@ namespace Lab5
                 {
                     i = j;
                     j++;
-                    
                 }
                 else if (array[i].Length == array[i - 1].Length)
                 {
