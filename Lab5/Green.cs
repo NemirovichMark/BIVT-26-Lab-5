@@ -10,6 +10,7 @@ namespace Lab5
             int[] res = null;
 
             int rows = matrix.GetLength(0);
+            
             int cols = matrix.GetLength(1);
             int idx = 0;
             int currentMin;
@@ -237,6 +238,7 @@ namespace Lab5
 
             for (int i = 0; i < n; i++)
             {
+                
                 s = 0;
                 for (int j = 0; j < m; j++)
                 {
@@ -261,6 +263,7 @@ namespace Lab5
                     else if (i > maxRowIndex)
                     {
                         res[i - 1, j] = matrix[i, j];
+                        
                     }
                 }
             }
@@ -285,6 +288,7 @@ namespace Lab5
                 }
 
                 if (prevCnt == cnt) sameCount++;
+                
                 if (cnt < minNeg) minNeg = cnt;
                 if (cnt > maxNeg) maxNeg = cnt;
             }
@@ -315,6 +319,7 @@ namespace Lab5
             }
 
             for (int i = 0; i < r; i++)
+                
             {
                 for (int j = 0; j < m; j++)
                 {
@@ -339,6 +344,7 @@ namespace Lab5
             if (n == array.Length)
             {
                 for (int i = 0; i < n; i++)
+                    
                 {
                     for (int j = 0; j < m; j++)
                     {
@@ -368,6 +374,7 @@ namespace Lab5
                         if (j <= colIdx)
                         {
                             res[i, j] = matrix[i, j];
+                            
                         }
                         if (j == colIdx)
                         {
