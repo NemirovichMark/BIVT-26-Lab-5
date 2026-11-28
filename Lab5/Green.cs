@@ -8,7 +8,6 @@ namespace Lab5
         public int[] Task1(int[,] matrix)
         {
             int[] answer = null;
-
             int rows = matrix.GetLength(0);
             int cols = matrix.GetLength(1);
             answer = new int[rows];
@@ -26,7 +25,6 @@ namespace Lab5
                 }
                 answer[i] = minIndex;
             }
-
             return answer;
         }
 
@@ -100,7 +98,7 @@ namespace Lab5
                 }
             }
 
-            int r = maxRow;
+            int r = maxRow; 
             for (int i = 0; i < n; i++)
             {
                 int temp = matrix[r, i];
@@ -238,4 +236,5 @@ namespace Lab5
                     matrix[maxRowIdx, j] = 0;
                 }
                 else if (negCount > posCount)
- 
+                {
+                    mat
