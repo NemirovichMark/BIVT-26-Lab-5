@@ -13,6 +13,7 @@ namespace Lab5
             int cols = matrix.GetLength(1);
             int idx = 0;
             int currentMin;
+            
             res = new int[rows];
 
             while (idx < rows)
