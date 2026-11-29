@@ -1,0 +1,16 @@
+2026-11-28T18:43:34.8972950+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Version: 1.4.3+c252b64ad913ea9411fc5d17bfd5580d2d061497
+2026-11-28T18:43:34.9072194+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Logging mode: asynchronous
+2026-11-28T18:43:34.9083776+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Logging level: Information
+2026-11-28T18:43:34.9083855+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION CreateBuilderAsync entry time: 18:43:34.872
+2026-11-28T18:43:34.9100090+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION PID: 13212
+2026-11-28T18:43:34.9101745+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Runtime information: win-x64 - .NET 8.0.33
+2026-11-28T18:43:34.9101952+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Runtime location: C:\Program Files\dotnet\shared\Microsoft.NETCore.App\8.0.33\System.Private.CoreLib.dll
+2026-11-28T18:43:34.9102040+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION IsDynamicCodeSupported: True
+2026-11-28T18:43:34.9102059+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Test module: C:\Users\89870\source\repos\BIVT-26-Lab-5\Lab5test\bin\Debug\net8.0\Lab5test.dll
+2026-11-28T18:43:34.9103753+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION Command line arguments: '--server --diagnostic --diagnostic-verbosity Information --diagnostic-output-directory C:\Users\89870\source\repos\BIVT-26-Lab-5\Lab5test\bin\Debug\net8.0\Log --results-directory C:\Users\89870\source\repos\BIVT-26-Lab-5\Lab5\TestResults --client-port 51486'
+2026-11-28T18:43:34.9115116+00:00 Microsoft.Testing.Platform.Builder.TestApplication INFORMATION TESTINGPLATFORM_DEFAULT_HANG_TIMEOUT: ''
+2026-11-28T18:43:34.9322515+00:00 Microsoft.Testing.Platform.Hosts.TestHostBuilder INFORMATION Setting RegisterEnvironmentVariablesConfigurationSource: 'True'
+2026-11-28T18:43:34.9358964+00:00 Microsoft.Testing.Platform.Configurations.JsonConfigurationSource+JsonConfigurationProvider INFORMATION Config file 'C:\Users\89870\source\repos\BIVT-26-Lab-5\Lab5test\bin\Debug\net8.0\Lab5test.testconfig.json' not found.
+2026-11-28T18:43:34.9371483+00:00 Microsoft.Testing.Platform.Hosts.TestHostBuilder INFORMATION Setting PlatformExitProcessOnUnhandledException: 'False', config file: False environment variable:  VSTest mode: False
+2026-11-28T18:43:35.0700644+00:00 Microsoft.Testing.Platform.Requests.TestHostTestFrameworkInvoker INFORMATION Test framework UID: 'MSTestExtension' Version: '3.6.4' DisplayName: 'MSTest' Description: 'MSTest Framework for Microsoft Testing Platform'
+2026-11-28T18:43:35.1597272+00:00 Microsoft.Testing.Extensions.VSTestBridge.ObjectModel.MessageLoggerAdapter INFORMATION Включена параллелизация тестов для C:\Users\89870\source\repos\BIVT-26-Lab-5\Lab5test\bin\Debug\net8.0\Lab5test.dll (рабочие роли: 1, область: MethodLevel)
