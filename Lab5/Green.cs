@@ -10,6 +10,17 @@ namespace Lab5
             int[] answer = null;
 
             // code here
+            int n = matrix.GetLength(0);
+            int m = matrix.GetLength(1);
+            answer = new int[n];
+            for (int i = 0; i < n; i++)
+            {
+                int minIdx = 0;
+                for (int j = 1; j < m; j++)
+                {
+                    if (matrix[i, j] < matrix[i, minIdx]) minIdx = j; 
+                }
+                answer[i] = minIdx;
 
             // end
 
