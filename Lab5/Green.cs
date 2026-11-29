@@ -30,7 +30,22 @@ namespace Lab5
         {
 
             // code here
-
+ int n = matrix.GetLength(0);
+ int m = matrix.GetLength (1);
+ for (int i = 0;i < n; i++)
+ {
+     int maxIdx = 0;
+     for (int j = 1;j < m; j++)
+     {
+         if (matrix[i,j] > matrix[i,maxIdx]) maxIdx = j;
+     }
+     int max = matrix[i,maxIdx];
+     if (max == 0) continue;
+     for (int j = 0; j < m; j++)
+     {
+         if (matrix[i, j] < 0)
+             matrix[i, j] = (int)Math.Floor((double)matrix[i, j] / max);
+     }
             // end
 
         }
