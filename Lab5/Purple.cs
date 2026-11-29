@@ -9,6 +9,8 @@ namespace Lab5
             int[] answer = null;
 
             // code here
+            if (matrix == null) return null;
+
             int rows = matrix.GetLength(0);
             int cols = matrix.GetLength(1);
 
@@ -34,9 +36,12 @@ namespace Lab5
         public void Task2(int[,] matrix)
         {
             // code here
+            if (matrix == null) return;
 
             int rows = matrix.GetLength(0);
             int cols = matrix.GetLength(1);
+
+            if (rows == 0 || cols == 0) return;
 
             for (int i = 0; i < rows; i++)
             {
@@ -57,7 +62,6 @@ namespace Lab5
 
                 matrix[i, 0] = min;
             }
-
             // end
         }
 
@@ -66,9 +70,12 @@ namespace Lab5
             int[,] answer = null;
 
             // code here
+            if (matrix == null) return null;
 
             int rows = matrix.GetLength(0);
             int cols = matrix.GetLength(1);
+
+            if (rows == 0 || cols == 0) return new int[0, 0];
 
             answer = new int[rows, cols + 1];
 
@@ -92,7 +99,6 @@ namespace Lab5
                         answer[i, newCol++] = matrix[i, j];
                 }
             }
-
             // end
 
             return answer;
@@ -101,9 +107,12 @@ namespace Lab5
         public void Task4(int[,] matrix)
         {
             // code here
+            if (matrix == null) return;
 
             int rows = matrix.GetLength(0);
             int cols = matrix.GetLength(1);
+
+            if (rows == 0 || cols == 0) return;
 
             for (int i = 0; i < rows; i++)
             {
@@ -138,18 +147,18 @@ namespace Lab5
                     }
                 }
             }
-
             // end
         }
 
         public void Task5(int[,] matrix, int k)
         {
             // code here
+            if (matrix == null) return;
 
             int rows = matrix.GetLength(0);
             int cols = matrix.GetLength(1);
 
-            if (k < 0 || k >= cols)
+            if (rows == 0 || cols == 0 || k < 0 || k >= cols)
                 return;
 
             int[] maxValues = new int[rows];
@@ -173,17 +182,20 @@ namespace Lab5
             {
                 matrix[i, k] = maxValues[rows - 1 - i];
             }
-
             // end
         }
+
         public void Task6(int[,] matrix, int[] array)
         {
             // code here
+            if (matrix == null || array == null) return;
 
             int rows = matrix.GetLength(0);
             int cols = matrix.GetLength(1);
 
-            for (int j = 0; j < cols && j < array.Length; j++)
+            if (rows == 0 || cols == 0 || array.Length != cols) return;
+
+            for (int j = 0; j < cols; j++)
             {
                 int maxIndex = 0;
 
@@ -200,15 +212,18 @@ namespace Lab5
                     matrix[maxIndex, j] = array[j];
                 }
             }
-
             // end
         }
+
         public void Task7(int[,] matrix)
         {
             // code here
+            if (matrix == null) return;
 
             int rows = matrix.GetLength(0);
             int cols = matrix.GetLength(1);
+
+            if (rows <= 1 || cols == 0) return;
 
             for (int i = 0; i < rows - 1; i++)
             {
@@ -237,16 +252,23 @@ namespace Lab5
                     }
                 }
             }
-
             // end
         }
 
         public int[] Task8(int[,] matrix)
         {
-            // code here
+            int[] answer = null;
 
-            int n = matrix.GetLength(0);
-            int[] result = new int[2 * n - 1];
+            // code here
+            if (matrix == null) return null;
+
+            int rows = matrix.GetLength(0);
+            int cols = matrix.GetLength(1);
+
+            if (rows == 0 || rows != cols) return null;
+
+            int n = rows;
+            answer = new int[2 * n - 1];
 
             int index = 0;
 
@@ -264,7 +286,7 @@ namespace Lab5
                     j++;
                 }
 
-                result[index++] = sum;
+                answer[index++] = sum;
             }
 
             for (int startCol = 1; startCol < n; startCol++)
@@ -281,21 +303,22 @@ namespace Lab5
                     j++;
                 }
 
-                result[index++] = sum;
+                answer[index++] = sum;
             }
-
             // end
 
-            return result;
+            return answer;
         }
+
         public void Task9(int[,] matrix, int k)
         {
             // code here
+            if (matrix == null) return;
 
             int rows = matrix.GetLength(0);
             int cols = matrix.GetLength(1);
 
-            if (rows == 0 || cols == 0 || k < 0 || k >= rows || k >= cols)
+            if (rows == 0 || rows != cols || k < 0 || k >= rows)
                 return;
 
             int maxRow = 0;
@@ -375,7 +398,6 @@ namespace Lab5
                     matrix[i, j] = result[i, j];
                 }
             }
-
             // end
         }
 
@@ -384,11 +406,15 @@ namespace Lab5
             int[,] answer = null;
 
             // code here
+            if (A == null || B == null) return null;
 
             int rowsA = A.GetLength(0);
             int colsA = A.GetLength(1);
             int rowsB = B.GetLength(0);
             int colsB = B.GetLength(1);
+
+            if (rowsA == 0 || colsA == 0 || rowsB == 0 || colsB == 0 || colsA != rowsB)
+                return null;
 
             answer = new int[rowsA, colsB];
 
@@ -406,7 +432,6 @@ namespace Lab5
                     answer[i, j] = sum;
                 }
             }
-
             // end
 
             return answer;
@@ -417,6 +442,8 @@ namespace Lab5
             int[][] answer = null;
 
             // code here
+            if (matrix == null) return null;
+
             int rows = matrix.GetLength(0);
             int cols = matrix.GetLength(1);
 
@@ -454,65 +481,70 @@ namespace Lab5
             int[,] answer = null;
 
             // code here
-             int total = 0;
+            if (array == null) return null;
 
-    for (int i = 0; i < array.Length; i++)
-    {
-        total += array[i].Length;
-    }
+            int total = 0;
 
-    int n = 0;
-
-    while (n * n < total)
-    {
-        n++;
-    }
-
-    int[] values = new int[total];
-    int index = 0;
-
-    for (int i = 0; i < array.Length; i++)
-    {
-        for (int j = 0; j < array[i].Length; j++)
-        {
-            values[index++] = array[i][j];
-        }
-    }
-
-    for (int i = 0; i < values.Length - 1; i++)
-    {
-        for (int j = i + 1; j < values.Length; j++)
-        {
-            if (values[j] > values[i])
+            for (int i = 0; i < array.Length; i++)
             {
-                int temp = values[i];
-                values[i] = values[j];
-                values[j] = temp;
+                if (array[i] != null)
+                    total += array[i].Length;
             }
-        }
-    }
 
-    int[,] result = new int[n, n];
+            int n = 0;
 
-    index = 0;
-
-    for (int i = 0; i < n; i++)
-    {
-        for (int j = 0; j < n; j++)
-        {
-            if (index < total)
+            while (n * n < total)
             {
-                result[i, j] = values[index];
-                index++;
+                n++;
             }
-            else
-            {
-                result[i, j] = 0;
-            }
-        }
-    }
 
-    answer = result;
+            int[] values = new int[total];
+            int index = 0;
+
+            for (int i = 0; i < array.Length; i++)
+            {
+                if (array[i] == null) continue;
+
+                for (int j = 0; j < array[i].Length; j++)
+                {
+                    values[index++] = array[i][j];
+                }
+            }
+
+            for (int i = 0; i < values.Length - 1; i++)
+            {
+                for (int j = i + 1; j < values.Length; j++)
+                {
+                    if (values[j] > values[i])
+                    {
+                        int temp = values[i];
+                        values[i] = values[j];
+                        values[j] = temp;
+                    }
+                }
+            }
+
+            int[,] result = new int[n, n];
+
+            index = 0;
+
+            for (int i = 0; i < n; i++)
+            {
+                for (int j = 0; j < n; j++)
+                {
+                    if (index < total)
+                    {
+                        result[i, j] = values[index];
+                        index++;
+                    }
+                    else
+                    {
+                        result[i, j] = 0;
+                    }
+                }
+            }
+
+            answer = result;
             // end
 
             return answer;
