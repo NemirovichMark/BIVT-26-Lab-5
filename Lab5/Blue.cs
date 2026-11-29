@@ -354,14 +354,87 @@ namespace Lab5
         public void Task11(int[,] matrix)
         {
 
-            // не знаю
+            int n = matrix.GetLength(0);
+            int m = matrix.GetLength(1);
+            int[] posCount = new int[n];
+
+            for (int i = 0; i < n; i++)
+            {
+                int kolvo = 0;
+                for (int j = 0; j < m; j++)
+                {
+                    if (matrix[i, j] > 0)
+                    {
+                        kolvo++;
+                    }
+                }
+                posCount[i] = kolvo;
+            }
+
+            for (int i = 0; i < n - 1; i++)
+            {
+                for (int k = 0; k < n - 1 - i; k++)
+                {
+                    if (posCount[k] < posCount[k + 1])
+                    {
+                        int tempCount = posCount[k];
+                        posCount[k] = posCount[k + 1];
+                        posCount[k + 1] = tempCount;
+
+                        for (int j = 0; j < m; j++)
+                        {
+                            int tempVal = matrix[k, j];
+                            matrix[k, j] = matrix[k + 1, j];
+                            matrix[k + 1, j] = tempVal;
+                        }
+                    }
+                }
+            }
 
         }
         public int[][] Task12(int[][] array)
         {
             int[][] answer = null;
 
-            // не знаю
+            double totalSum = 0;
+            int totalCount = 0;
+            double[] rowAvgs = new double[array.Length];
+            int keptCount = 0;
+
+            for (int i = 0; i < array.Length; i++)
+            {
+                double rowSum = 0;
+                for (int j = 0; j < array[i].Length; j++)
+                {
+                    rowSum += array[i][j];
+                }
+
+                rowAvgs[i] = array[i].Length > 0 ? rowSum / array[i].Length : 0;
+                totalSum += rowSum;
+                totalCount += array[i].Length;
+            }
+
+            double totalAvg = totalCount > 0 ? totalSum / totalCount : 0;
+
+            for (int i = 0; i < array.Length; i++)
+            {
+                if (rowAvgs[i] >= totalAvg)
+                {
+                    keptCount++;
+                }
+            }
+
+            answer = new int[keptCount][];
+            int idx = 0;
+
+            for (int i = 0; i < array.Length; i++)
+            {
+                if (rowAvgs[i] >= totalAvg)
+                {
+                    answer[idx] = array[i];
+                    idx++;
+                }
+            }
 
             return answer;
         }
