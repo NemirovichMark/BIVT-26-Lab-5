@@ -73,6 +73,19 @@ for (int i = 0;i < n; i++)
         }
         public void Task4(int[,] matrix)
         {
+int n = matrix.GetLength (0);
+int m = matrix.GetLength(1);
+if (n != m) return;
+int p = 0;
+for (int i = 1; i < n; i++)
+{
+    if (matrix[i, i] > matrix[p, p]) p = i;
+}
+for (int j = 0; j < n; j++)
+{
+    int tmp = matrix[p, j];
+    matrix[p, j] = matrix[j, p];
+    matrix[j, p] = tmp;
 
             // code here
 
