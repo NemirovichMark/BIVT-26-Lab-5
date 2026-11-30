@@ -53,6 +53,20 @@ namespace Lab5
         {
 
             // code here
+int n = matrix.GetLength(0);
+int m = matrix.GetLength(1);
+if (n != m || k < 0 || k >= n) return;
+int maxIdx = 0;
+for (int i = 1; i < n; i++)
+{
+    if (matrix[i, i] > matrix[maxIdx, maxIdx]) maxIdx = i;
+}
+if (maxIdx == k) return;
+for (int i = 0;i < n; i++)
+{
+    int tmp = matrix[i, k];
+    matrix[i, k] = matrix[i, maxIdx];
+    matrix[i, maxIdx] = tmp;
 
             // end
 
