@@ -347,9 +347,9 @@ namespace Lab5test
             // Arrange
             var input = _data.GetMatrixes();
             var answer = new int[][] {
-                null,
-                null,
-                null,
+                Array.Empty<int>(),
+                Array.Empty<int>(),
+                Array.Empty<int>(),
                 new int[] { -6, -1, -5 },
                 new int[] { -9, -11, -12, -13, -14, -15, -13, -14, -19 },
                 new int[] { -17, -2, -3 },
@@ -367,11 +367,6 @@ namespace Lab5test
             // Assert
             for (int i = 0; i < answer.Length; i++)
             {
-                if (answer[i] == null)
-                {
-                    Assert.IsNull(test[i]);
-                    continue;
-                }
                 Assert.AreEqual(answer[i].Length, test[i].Length);
                 for (int j = 0; j < answer[i].Length; j++)
                 {
