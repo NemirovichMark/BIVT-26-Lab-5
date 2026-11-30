@@ -95,12 +95,40 @@ for (int j = 0; j < n; j++)
         public int[,] Task5(int[,] matrix)
         {
             int[,] answer = null;
+            
+            int n = matrix.GetLength(0);
+            int m = matrix.GetLength(1);
+            answer = new int[n - 1, m];
+            int best =0;
+            int bestSum = -1;
+            for (int i = 0; i < n; i++)
+            {
+                int s = 0;
+                for (int j = 0; j < m; j++)
+                {
+                    if (matrix[i, j] > 0) s += matrix[i, j];
+                }
+                if (s > bestSum)
+                {
+                    bestSum = s;
+                    best = i;
+                }
+            }
+            int r = 0;
+            for (int i = 0; i < n; i++)
+            {
+                if (i == best) continue;
+                for (int j = 0;j < m; j++)
+                {
+                    answer[r, j] = matrix[i, j];
+                }
+                r++;
+            }
+            return answer;
 
             // code here
 
             // end
-
-            return answer;
         }
         public void Task6(int[,] matrix)
         {
