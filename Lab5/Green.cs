@@ -132,6 +132,26 @@ for (int j = 0; j < n; j++)
         }
         public void Task6(int[,] matrix)
         {
+            int n = matrix.GetLength(0);
+int m = matrix.GetLength(1);
+int[] cnt = new int[n];
+int minRow =0;
+int maxRow =0;
+for (int i = 0; i < n; i++)
+{
+    for (int j = 0; j < m; j++)
+    {
+        if (matrix[i, j] < 0) cnt[i]++;
+    }
+    if (cnt[i] < cnt[minRow]) minRow = i;
+    if (cnt[i] > cnt[maxRow]) maxRow = i;
+}
+if (cnt[minRow] == cnt[maxRow]) return;
+for (int i = 0;j < m; j++)
+{
+    int tmp = matrix[minRow, j];
+    matrix[minRow, j] = matrix[maxRow, j];
+    matrix[maxRow, j] = tmp;
 
             // code here
 
