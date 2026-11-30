@@ -137,12 +137,11 @@ namespace Lab5
         {
 
             // code here
-            if (array == null) return;
             int n = matrix.GetLength(0);
             int m = matrix.GetLength(1);
+            if (array == null || array.Length != m) return;
             for (int j = 0; j < m; j++)
             {
-                if (j >= array.Length) break;
                 int mr = 0;
                 for (int i = 1; i < n; i++)
                 {
