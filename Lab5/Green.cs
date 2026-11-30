@@ -240,7 +240,6 @@ namespace Lab5
                     if (matrix[i, j] > 0) posCount++;
                     else if (matrix[i, j] < 0) negCount++;
                     if (matrix[i, j] > maxVal) { maxVal = matrix[i, j]; maxRow = i;}
-                                                                             }
                 }
 
                 if (posCount > negCount) matrix[maxRow, j] = 0;
