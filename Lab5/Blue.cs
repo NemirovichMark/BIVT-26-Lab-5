@@ -286,7 +286,7 @@ namespace Lab5
             // code here
             int rows = matrix.GetLength(0);
             int cols = matrix.GetLength(1);
-            if (rows > 1)
+            if (rows > 1 && cols == rows)
             {
                 for (int i = 0; i < rows - 1; i += 2)
                 {
